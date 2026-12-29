@@ -1,0 +1,27 @@
+{
+  "name": "crazy-beach-ride",
+  "version": "1.0.0",
+  "description": "Crazy Beach Ride — Zero-paywall 3D Off-Road Kart Combat Racer PWA. Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.",
+  "author": "Nityant Singhal",
+  "copyright": "© 2026 Nityant Singhal. All Rights Reserved.",
+  "license": "Proprietary",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "verify": "node tests/verify-build.mjs"
+  },
+  "dependencies": {
+    "three": "^0.177.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.177.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.2.4"
+  }
+}

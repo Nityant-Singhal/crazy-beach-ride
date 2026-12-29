@@ -1,0 +1,18 @@
+{
+  "name": "Crazy Beach Ride",
+  "short_name": "BeachRide",
+  "description": "Zero-paywall 3D Off-Road Kart Combat Racer PWA. Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#075985",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
