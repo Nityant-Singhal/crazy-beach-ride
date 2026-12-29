@@ -11,7 +11,7 @@ import {
 } from './sim/progression';
 import type { GameModeType, KartInput, PlayerProgress, TrackId } from './sim/types';
 import { DRIVERS, POWERUPS, VEHICLES } from './sim/catalog';
-import { SilentLoopController } from './sim/autoLoop';
+import { SilentLoopController } from './autoLoop';
 import { MAX_CARD_LEVEL } from './sim/types';
 import { GameHud } from './ui/hud';
 
