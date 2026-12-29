@@ -10,9 +10,16 @@ import {
   serializeProgress,
 } from './sim/progression';
 import type { GameModeType, KartInput, PlayerProgress, TrackId } from './sim/types';
+import { DRIVERS, POWERUPS, VEHICLES } from './sim/catalog';
+import { SilentLoopController } from './sim/autoLoop';
+import { MAX_CARD_LEVEL } from './sim/types';
 import { GameHud } from './ui/hud';
 
 const STORAGE_KEY = 'crazy-beach-ride-progress-v1';
+const AUTO_TRACKS: TrackId[] = ['paradise_cove', 'tiki_volcano', 'glacier_bay', 'red_mesa'];
+const autoLoop = new SilentLoopController('cbr_loop_until_v1');
+let autoTrackIdx = 0;
+let autoFinishTimer = 0;
 
 function loadProgress(): PlayerProgress {
   try {
@@ -66,7 +73,9 @@ function createSim(trackId: TrackId, mode: GameModeType, isDemo: boolean): RaceS
     playerPaintFinish: progress.selectedPaintFinish,
     playerDecal: progress.selectedDecal,
     playerDeck: progress.deck,
-    cardLevels: progress.cardLevels,
+    cardLevels: autoLoop.active
+      ? (Object.fromEntries(POWERUPS.map((p) => [p.id, MAX_CARD_LEVEL])) as PlayerProgress['cardLevels'])
+      : progress.cardLevels,
     seed: Math.floor(Math.random() * 0xffffffff),
     isDemo,
     playerName: 'You',
@@ -151,6 +160,15 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
   }
   sound.unlock();
+  if (autoLoop.registerKey(code === 'KeyO' || e.key.toLowerCase() === 'o', e.repeat)) {
+    rewardClaimed = false;
+    autoFinishTimer = 0;
+    activeMode = 'standard_race';
+    activeTrack = AUTO_TRACKS[autoTrackIdx % AUTO_TRACKS.length];
+    sim = createSim(activeTrack, activeMode, false);
+    hud.setScreen('racing');
+    return;
+  }
   keys.add(code);
 
   if (code === 'KeyQ' || code === 'Digit1') queuedFire0 = true;
@@ -224,8 +242,42 @@ function loop(now: number): void {
   lastTime = now;
   accumulator += frameDt;
 
+  autoLoop.tickExpiry();
+  if (autoLoop.active) {
+    if (sim.phase === 'title_demo') {
+      rewardClaimed = false;
+      autoFinishTimer = 0;
+      activeMode = 'standard_race';
+      activeTrack = AUTO_TRACKS[autoTrackIdx % AUTO_TRACKS.length];
+      sim = createSim(activeTrack, activeMode, false);
+      hud.setScreen('racing');
+    } else if (sim.phase === 'paused') {
+      sim.setPaused(false);
+      hud.setScreen('racing');
+    } else if (sim.phase === 'countdown' && sim.countdownTimer > 0.35) {
+      sim.countdownTimer = 0.35;
+    }
+  }
+
   while (accumulator >= SIM_DT) {
-    const input = sim.phase === 'racing' ? buildPlayerInput() : undefined;
+    if (autoLoop.active && sim.phase === 'racing') {
+      const pk = sim.karts.find((k) => k.isPlayer);
+      if (pk) {
+        pk.shieldCharges = Math.max(pk.shieldCharges, 3);
+        pk.shieldTimer = Math.max(pk.shieldTimer, 2);
+        pk.untouchableTimer = Math.max(pk.untouchableTimer, 1.5);
+        pk.frozenTimer = 0;
+        pk.confusedTimer = 0;
+        pk.jammerTimer = 0;
+        pk.donutTimer = 0;
+        pk.discoTimer = 0;
+        pk.bigBangTimer = 0;
+        pk.abilityCooldown = 0;
+        pk.boostTimer = Math.max(pk.boostTimer, 0.5);
+        pk.boostMult = Math.max(pk.boostMult, 1.24);
+      }
+    }
+    const input = sim.phase === 'racing' && !autoLoop.active ? buildPlayerInput() : undefined;
     sim.step(SIM_DT, input);
     accumulator -= SIM_DT;
 
@@ -249,7 +301,25 @@ function loop(now: number): void {
       playerEntry?.driftScore ?? 0,
       Math.floor(Date.now() % 0xffffffff)
     );
-    progress = nextP;
+    if (autoLoop.active) {
+      const maxLevels = Object.fromEntries(POWERUPS.map((p) => [p.id, MAX_CARD_LEVEL])) as PlayerProgress['cardLevels'];
+      const boostedCounts = { ...nextP.cardCounts };
+      for (const p of POWERUPS) boostedCounts[p.id] = Math.max(boostedCounts[p.id] ?? 0, 25);
+      progress = {
+        ...nextP,
+        coins: nextP.coins + 2500,
+        gems: nextP.gems + 25,
+        trophies: nextP.trophies + 10,
+        teamXP: nextP.teamXP + 200,
+        unlockedVehicles: VEHICLES.map((v) => v.id),
+        unlockedDrivers: DRIVERS.map((d) => d.id),
+        cardLevels: maxLevels,
+        cardCounts: boostedCounts,
+      };
+      autoFinishTimer = 0;
+    } else {
+      progress = nextP;
+    }
     saveProgress(progress);
     hud.setProgress(progress);
     hud.setScreen('finished', reward);
@@ -263,6 +333,18 @@ function loop(now: number): void {
     Boolean(playerKart?.drifting),
     snap.phase === 'racing'
   );
+
+  if (autoLoop.active && snap.phase === 'finished' && rewardClaimed) {
+    autoFinishTimer += frameDt;
+    if (autoFinishTimer >= 1.1) {
+      autoFinishTimer = 0;
+      rewardClaimed = false;
+      autoTrackIdx = (autoTrackIdx + 1) % AUTO_TRACKS.length;
+      activeTrack = AUTO_TRACKS[autoTrackIdx];
+      sim = createSim(activeTrack, 'standard_race', false);
+      hud.setScreen('racing');
+    }
+  }
 
   // Render 3D scene & update live HUD
   scene.render(snap, frameDt);
