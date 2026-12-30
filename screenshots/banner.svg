@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none" role="img" aria-label="Crazy Beach Ride — 3D Off-Road Kart Combat Racer">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07223B"/>
+      <stop offset="48%" stop-color="#0C4A6E"/>
+      <stop offset="85%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="84%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.65"/>
+      <stop offset="40%" stop-color="#FB923C" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0C4A6E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="260" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="260" fill="url(#bg)"/>
+    <rect width="1200" height="260" fill="url(#sun)"/>
+    <!-- Setting tropical sun & waves -->
+    <circle cx="990" cy="145" r="56" fill="#FDE047" fill-opacity="0.9"/>
+    <path d="M0 212 Q180 190 360 208 T760 198 T1200 210 L1200 260 L0 260 Z" fill="#0E7490" fill-opacity="0.72"/>
+    <path d="M0 228 Q200 212 420 226 T880 218 T1200 230 L1200 260 L0 260 Z" fill="#062C43"/>
+    <!-- Checkered flag accent bar -->
+    <g opacity="0.88" transform="translate(880, 22)">
+      <rect x="0" y="0" width="16" height="12" fill="#F8FAFC"/><rect x="16" y="0" width="16" height="12" fill="#0F172A"/>
+      <rect x="32" y="0" width="16" height="12" fill="#F8FAFC"/><rect x="48" y="0" width="16" height="12" fill="#0F172A"/>
+      <rect x="64" y="0" width="16" height="12" fill="#F8FAFC"/><rect x="80" y="0" width="16" height="12" fill="#0F172A"/>
+      <rect x="96" y="0" width="16" height="12" fill="#F8FAFC"/><rect x="112" y="0" width="16" height="12" fill="#0F172A"/>
+      <rect x="0" y="12" width="16" height="12" fill="#0F172A"/><rect x="16" y="12" width="16" height="12" fill="#F8FAFC"/>
+      <rect x="32" y="12" width="16" height="12" fill="#0F172A"/><rect x="48" y="12" width="16" height="12" fill="#F8FAFC"/>
+      <rect x="64" y="12" width="16" height="12" fill="#0F172A"/><rect x="80" y="12" width="16" height="12" fill="#F8FAFC"/>
+      <rect x="96" y="12" width="16" height="12" fill="#0F172A"/><rect x="112" y="12" width="16" height="12" fill="#F8FAFC"/>
+    </g>
+    <!-- Palm tree silhouette -->
+    <g fill="#062C43" transform="translate(1075, 228)">
+      <path d="M 0 0 Q -8 -58 -26 -112" stroke="#062C43" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M -26 -112 Q -68 -124 -94 -94 Q -58 -102 -26 -104 Z"/>
+      <path d="M -26 -112 Q -52 -152 -88 -144 Q -50 -132 -26 -108 Z"/>
+      <path d="M -26 -112 Q 8 -148 48 -134 Q 10 -122 -24 -106 Z"/>
+      <path d="M -26 -112 Q 22 -118 52 -82 Q 14 -96 -22 -104 Z"/>
+    </g>
+    <!-- Diagonal speed accent lines -->
+    <path d="M 640 205 L 860 155" stroke="#FDE047" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 670 218 L 915 162" stroke="#F97316" stroke-opacity="0.4" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Typography -->
+    <text x="64" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="2.4" fill="#FDE047">3D OFF-ROAD KART COMBAT RACER  ·  PWA</text>
+    <text x="64" y="132" font-family="'Segoe UI', system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="1.2" fill="#FFFFFF">CRAZY BEACH RIDE</text>
+    <rect x="64" y="148" width="470" height="4" rx="2" fill="url(#stripe)"/>
+    <text x="64" y="184" font-family="'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#E0F2FE">Drift, boost &amp; blast across 4 sunlit-to-volcanic 3D spline circuits.</text>
+    <text x="64" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2" fill="#BAE6FD">12 VEHICLES  ·  8 DRIVERS  ·  27 POWERUPS  ·  THREE.JS &amp; GLSL</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="19.25" fill="none" stroke="#FDE047" stroke-opacity="0.32" stroke-width="1.5"/>
+</svg>
